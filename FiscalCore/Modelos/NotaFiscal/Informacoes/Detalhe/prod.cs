@@ -208,6 +208,12 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe
         public IndicadorTotal indTot { get; set; }
 
         /// <summary>
+        ///     I17d - Código de atividade do Simples Nacional (NT 2026.005): 01, 02, 03, 04 ou 90.
+        ///     Só para emitente optante do Simples ou com opção pendente; nulo (omitido) nos demais.
+        /// </summary>
+        public string cAtivSN { get; set; }
+
+        /// <summary>
         ///     I18 - Declaração de Importação
         /// </summary>
         [XmlElement("DI")]
