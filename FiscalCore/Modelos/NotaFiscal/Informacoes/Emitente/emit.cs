@@ -106,6 +106,13 @@ namespace FiscalCore.NotaFiscal.Informacoes.Emitente
         /// </summary>
         public eCRT CRT { get; set; }
 
+        /// <summary>
+        ///     C21a - Tipo de regime de apuração do IBS e da CBS (NT 2026.005): 1 = Simples Nacional
+        ///     com opção pelo regime regular; 2 a 4 = Regime Normal com opção pendente pelo Simples.
+        ///     Nulo (omitido) nas demais situações.
+        /// </summary>
+        public string tpRegimeIBSCBS { get; set; }
+
         private const string ErroCpfCnpjPreenchidos = "Somente preencher um dos campos: CNPJ ou CPF, para um objeto do tipo emit!";
 
         #endregion

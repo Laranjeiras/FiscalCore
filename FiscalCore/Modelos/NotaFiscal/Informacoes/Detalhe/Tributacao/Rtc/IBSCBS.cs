@@ -25,6 +25,12 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe.Tributacao.Rtc
         ///     UB15 - Grupo de informações do IBS e da CBS
         /// </summary>
         public gIBSCBS gIBSCBS { get; set; }
+
+        /// <summary>
+        ///     UB115a - Grupo do IBS e da CBS para o Simples Nacional (NT 2026.005, PL 010h).
+        ///     Fica fora do choice de gIBSCBS e antes de gEstornoCred.
+        /// </summary>
+        public gTribSN gTribSN { get; set; }
     }
 
     public class gIBSCBS

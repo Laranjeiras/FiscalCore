@@ -29,7 +29,37 @@ namespace FiscalCore.NotaFiscal.Informacoes.Total
         /// </summary>
         public gCBSTot gCBS { get; set; }
 
+        /// <summary>
+        ///     W59h - Totais do IBS e da CBS para o Simples Nacional (NT 2026.005, PL 010h).
+        ///     Último elemento do grupo, depois de gMono e gEstornoCred.
+        /// </summary>
+        public gTribSNTot gTribSN { get; set; }
+
         private decimal _vBCIBSCBS;
+    }
+
+    public class gTribSNTot
+    {
+        /// <summary>
+        ///     W59i - Soma dos vIBSSN dos itens
+        /// </summary>
+        public decimal vIBSSN
+        {
+            get { return _vIBSSN.Arredondar(2); }
+            set { _vIBSSN = value.Arredondar(2); }
+        }
+
+        /// <summary>
+        ///     W59j - Soma dos vCBSSN dos itens
+        /// </summary>
+        public decimal vCBSSN
+        {
+            get { return _vCBSSN.Arredondar(2); }
+            set { _vCBSSN = value.Arredondar(2); }
+        }
+
+        private decimal _vIBSSN;
+        private decimal _vCBSSN;
     }
 
     public class gIBSTot
