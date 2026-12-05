@@ -36,7 +36,9 @@ jobs:
       uses: NuGet/login@v1
       id: nuget-login
       with:
-        user: laranja22
+        # Usuário nuget.org de quem CRIOU a política de Trusted Publishing (não o dono do pacote).
+        # Variável do repositório: gh variable set NUGET_USER --repo Laranjeiras/FiscalCore --body <usuario>
+        user: ${{ vars.NUGET_USER }}
 
     - name: Push to NuGet
       if: github.event_name == 'push'
