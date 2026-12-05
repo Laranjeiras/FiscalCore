@@ -73,4 +73,4 @@ Services are not DI-registered — they are instantiated directly with `Configur
 
 ## CI/CD
 
-GitHub Actions (`.github/workflows/publish_domain.yml`) packs and pushes to NuGet on every push/PR to `main`. Requires secrets: `FISCALCORE_API_KEY`, `NUGET_SERVER`.
+GitHub Actions (`.github/workflows/publish_domain.yml`) packs on every push/PR to `main` and pushes to NuGet only on push to `main`. Authentication uses NuGet Trusted Publishing (OIDC, `NuGet/login@v1`, user `laranja22`); no API key secrets. The nuget.org policy is bound to the workflow file name `publish_domain.yml` and to the repository IDs: renaming the file or recreating the repo breaks publishing. Bump `<Version>` in `FiscalCore/FiscalCore.csproj` to publish; an unchanged version is skipped (`--skip-duplicate`).
