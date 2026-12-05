@@ -7,6 +7,12 @@ on:
   pull_request:
     branches: [ main ]
 
+# Trusted Publishing (OIDC): o nuget.org troca o token do GitHub por uma API key temporária.
+# A política no nuget.org está vinculada a este arquivo (publish_domain.yml); renomeá-lo quebra a publicação.
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   pack-push:
     env:
@@ -21,12 +27,21 @@ jobs:
       with:
         dotnet-version: 8.x
 
+    # Em pull_request só empacota (valida o build); publicar fica para o push na main.
     - name: Packet generator
       run: dotnet pack ${{ env.PROJECT_PATH }} -c Release -o out
 
+    - name: NuGet login (OIDC)
+      if: github.event_name == 'push'
+      uses: NuGet/login@v1
+      id: nuget-login
+      with:
+        user: laranja22
+
     - name: Push to NuGet
+      if: github.event_name == 'push'
       run: >
         dotnet nuget push out/*.nupkg
-        --api-key ${{ secrets.FISCALCORE_API_KEY }}
+        --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         --source https://api.nuget.org/v3/index.json
         --skip-duplicate
