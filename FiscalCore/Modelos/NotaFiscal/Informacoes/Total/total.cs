@@ -11,11 +11,29 @@
 
 
 
+using FiscalCore.Utils;
+
 namespace FiscalCore.NotaFiscal.Informacoes.Total
 {
     public class total
     {
         #region Propriedades
+
+        /// <summary>
+        ///     W01a - Valor total líquido dos produtos ou serviços, sem tributos (NT 2026.008). Nulo = omitido.
+        /// </summary>
+        public decimal? vProdLiqTot
+        {
+            get { return _vProdLiqTot; }
+            set { _vProdLiqTot = value.Arredondar(2); }
+        }
+
+        public bool ShouldSerializevProdLiqTot()
+        {
+            return vProdLiqTot.HasValue;
+        }
+
+        private decimal? _vProdLiqTot;
 
         /// <summary>
         ///     W02 - Grupo Totais referentes ao ICMS

@@ -135,6 +135,25 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe
         }
 
         /// <summary>
+        ///     I11b - Valor líquido unitário do produto ou serviço, sem tributos (NT 2026.008, até 10 casas).
+        ///     Informado junto com vProdLiq (sequência I11a); nulo = omitido.
+        /// </summary>
+        public decimal? vUnComLiq
+        {
+            get { return _vUnComLiq; }
+            set { _vUnComLiq = value.Arredondar(10); }
+        }
+
+        /// <summary>
+        ///     I11c - Valor líquido do produto ou serviço, sem tributos (NT 2026.008)
+        /// </summary>
+        public decimal? vProdLiq
+        {
+            get { return _vProdLiq; }
+            set { _vProdLiq = value.Arredondar(2); }
+        }
+
+        /// <summary>
         ///     I12 - GTIN (Global Trade Item Number) do produto, antigo código EAN ou código de barras
         /// </summary>
         public string cEANTrib
@@ -296,6 +315,8 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe
         private decimal? _vFrete;
         private decimal? _vOutro;
         private decimal _vprod;
+        private decimal? _vUnComLiq;
+        private decimal? _vProdLiq;
         private decimal? _vSeg;
         private decimal _vUnCom;
         private decimal _vUnTrib;
@@ -314,6 +335,16 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe
         public bool ShouldSerializenItemPed()
         {
             return nItemPed.HasValue;
+        }
+
+        public bool ShouldSerializevUnComLiq()
+        {
+            return vUnComLiq.HasValue && vProdLiq.HasValue;
+        }
+
+        public bool ShouldSerializevProdLiq()
+        {
+            return vUnComLiq.HasValue && vProdLiq.HasValue;
         }
 
         public bool ShouldSerializevFrete()
