@@ -67,7 +67,7 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe.Tributacao
         public ICMSUFDest ICMSUFDest { get; set; }
 
         /// <summary>
-        ///     UA01a - Grupo Imposto Seletivo (NT 2026.008). Entre ICMSUFDest e IBSCBS. Nulo = omitido no XML.
+        ///     Grupo Imposto Seletivo (NT 2026.008). Entre ICMSUFDest e IBSCBS. Nulo = omitido no XML.
         /// </summary>
         public TIS IS { get; set; }
 

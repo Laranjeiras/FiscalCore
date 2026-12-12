@@ -6,7 +6,7 @@ using FiscalCore.Utils;
 namespace FiscalCore.NotaFiscal.Informacoes.Detalhe.Tributacao.Estadual
 {
     /// <summary>
-    ///     N10i - Grupo do ICMS Previsto no Pagamento Antecipado (NT 2026.008, PL 010h).
+    ///     NB01 - Grupo do ICMS Previsto no Pagamento Antecipado (NT 2026.008, PL 010h).
     ///     Opção do choice <see cref="ICMS.TipoICMS" />; substitui o antigo ide.NB01.
     /// </summary>
     public class ICMSPrevistoPagtoAntecip : ICMSBasico

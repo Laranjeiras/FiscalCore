@@ -42,7 +42,7 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe
         public string infAdProd { get; set; }
 
         /// <summary>
-        ///     V01a - Valor total do item, correspondente à sua participação no total da nota
+        ///     VB01 - Valor total do item, correspondente à sua participação no total da nota
         ///     (NT 2026.008). Nulo = omitido.
         /// </summary>
         public decimal? vItem
@@ -52,7 +52,7 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe
         }
 
         /// <summary>
-        ///     V01b - Referenciamento de item de outro DFe (NT 2026.008). Nulo = omitido.
+        ///     Referenciamento de item de outro DFe (NT 2026.008). Nulo = omitido.
         /// </summary>
         public DFeReferenciado DFeReferenciado { get; set; }
 

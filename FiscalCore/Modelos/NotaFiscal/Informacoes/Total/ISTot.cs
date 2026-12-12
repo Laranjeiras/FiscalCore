@@ -5,7 +5,7 @@ using FiscalCore.Utils;
 namespace FiscalCore.NotaFiscal.Informacoes.Total
 {
     /// <summary>
-    ///     W33a - Totais do Imposto Seletivo (TISTot, PL 010h).
+    ///     Totais do Imposto Seletivo (TISTot, PL 010h).
     /// </summary>
     public class ISTot
     {

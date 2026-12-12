@@ -51,7 +51,7 @@ namespace FiscalCore.NotaFiscal.Informacoes.Total
         public retTrib retTrib { get; set; }
 
         /// <summary>
-        ///     W33a - Totais do Imposto Seletivo (NT 2026.008). Entre retTrib e IBSCBSTot. Nulo = omitido no XML.
+        ///     Totais do Imposto Seletivo (NT 2026.008). Entre retTrib e IBSCBSTot. Nulo = omitido no XML.
         /// </summary>
         public ISTot ISTot { get; set; }
 
@@ -61,7 +61,7 @@ namespace FiscalCore.NotaFiscal.Informacoes.Total
         public IBSCBSTot IBSCBSTot { get; set; }
 
         /// <summary>
-        ///     W60 - Valor total da NF considerando os impostos por fora IBS, CBS e IS (NT 2026.008).
+        ///     Valor total da NF considerando os impostos por fora IBS, CBS e IS (NT 2026.008).
         ///     Último elemento do grupo. Nulo = omitido.
         /// </summary>
         public decimal? vNFTot
