@@ -1,3 +1,6 @@
+using FiscalCore.NotaFiscal.Informacoes.Detalhe;
+using FiscalCore.NotaFiscal.Informacoes.Detalhe.Tributacao;
+using FiscalCore.NotaFiscal.Informacoes.Detalhe.Tributacao.Estadual;
 using FiscalCore.NotaFiscal.Informacoes.Identificacao;
 using FiscalCore.Tipos;
 using FiscalCore.Utils;
@@ -69,6 +72,39 @@ public sealed class NotaCreditoDebitoSerializacaoTests
         Assert.Contains("<finNFe>6</finNFe>", xml);
         Assert.Contains("<tpNFDebito>06</tpNFDebito>", xml);
         Assert.DoesNotContain("tpNFCredito", xml);
+    }
+
+    [Fact]
+    public void Ide_ComNB01Obsoleto_NuncaSerializaNB01NemVICMSPrevisto()
+    {
+        var ide = CriarIdeBase();
+#pragma warning disable CS0618 // NB01 obsoleto (NT 2026.008): o teste prova que nunca vai ao XML
+        ide.NB01 = new NB01 { vICMSPrevisto = 150.25m };
+#pragma warning restore CS0618
+
+        var xml = XmlUtils.ClasseParaXmlString(ide);
+
+        Assert.DoesNotContain("NB01", xml);
+        Assert.DoesNotContain("vICMSPrevisto", xml);
+    }
+
+    [Fact]
+    public void Det_ComICMSPrevistoPagtoAntecip_SerializaEmDetImpostoICMS()
+    {
+        var det = new det
+        {
+            nItem = 1,
+            imposto = new imposto
+            {
+                ICMS = new ICMS { TipoICMS = new ICMSPrevistoPagtoAntecip { vICMSPrevisto = 150.25m } }
+            }
+        };
+
+        var xml = XmlUtils.ClasseParaXmlString(det);
+
+        Assert.Contains(
+            "<imposto><ICMS><ICMSPrevistoPagtoAntecip><vICMSPrevisto>150.25</vICMSPrevisto></ICMSPrevistoPagtoAntecip></ICMS></imposto>",
+            xml);
     }
 
     [Fact]

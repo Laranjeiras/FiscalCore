@@ -67,6 +67,11 @@ namespace FiscalCore.NotaFiscal.Informacoes.Detalhe.Tributacao
         public ICMSUFDest ICMSUFDest { get; set; }
 
         /// <summary>
+        ///     Grupo Imposto Seletivo (NT 2026.008). Entre ICMSUFDest e IBSCBS. Nulo = omitido no XML.
+        /// </summary>
+        public TIS IS { get; set; }
+
+        /// <summary>
         ///     UB12 - Grupo IBS/CBS (Reforma Tributária do Consumo). Nulo = omitido no XML.
         /// </summary>
         public IBSCBS IBSCBS { get; set; }

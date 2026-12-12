@@ -161,8 +161,12 @@ namespace FiscalCore.NotaFiscal.Informacoes.Identificacao
         public eTipoNotaCredito? tpNFCredito { get; set; }
 
         /// <summary>
-        ///     NB01 - Informações de ICMS Previsto
+        ///     NB01 - Informações de ICMS Previsto.
+        ///     Obsoleto: o PL 010h moveu o grupo para o item (det/imposto/ICMS/ICMSPrevistoPagtoAntecip).
+        ///     Nunca é serializado.
         /// </summary>
+        [System.Obsolete("Use ICMS.TipoICMS = ICMSPrevistoPagtoAntecip (NT 2026.008)")]
+        [XmlIgnore]
         public NB01 NB01 { get; set; }
 
         /// <summary>
